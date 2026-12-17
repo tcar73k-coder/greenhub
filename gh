@@ -1,0 +1,136 @@
+```lua
+--[[
+    GreenHub Premium v1.0
+    Roblox Studio
+    LocalScript -> StarterPlayerScripts
+]]
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+
+local Player = Players.LocalPlayer
+local PlayerGui = Player:WaitForChild("PlayerGui")
+
+-- Удаляем старую версию
+local Previous = PlayerGui:FindFirstChild("GreenHub")
+if Previous then
+    Previous:Destroy()
+end
+
+-- Theme
+local Theme = {
+    Background = Color3.fromRGB(10, 12, 11),
+    Sidebar = Color3.fromRGB(15, 18, 16),
+    Panel = Color3.fromRGB(20, 24, 21),
+    Green = Color3.fromRGB(0, 255, 135),
+    GreenDark = Color3.fromRGB(0, 125, 70),
+    Text = Color3.fromRGB(240, 245, 241),
+    Muted = Color3.fromRGB(135, 148, 139),
+}
+
+local function Create(className, properties, parent)
+    local object = Instance.new(className)
+
+    for property, value in pairs(properties or {}) do
+        object[property] = value
+    end
+
+    object.Parent = parent
+    return object
+end
+
+local function Round(object, radius)
+    Create("UICorner", {
+        CornerRadius = UDim.new(0, radius or 10)
+    }, object)
+end
+
+local function Animate(object, properties, duration)
+    local tween = TweenService:Create(
+        object,
+        TweenInfo.new(
+            duration or 0.2,
+            Enum.EasingStyle.Quint,
+            Enum.EasingDirection.Out
+        ),
+        properties
+    )
+
+    tween:Play()
+    return tween
+end
+
+-- Screen GUI
+local Gui = Create("ScreenGui", {
+    Name = "GreenHub",
+    ResetOnSpawn = false,
+    ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+}, PlayerGui)
+
+-- Main window
+local Main = Create("Frame", {
+    Name = "Main",
+    Size = UDim2.fromOffset(720, 440),
+    Position = UDim2.new(0.5, -360, 0.5, -220),
+    BackgroundColor3 = Theme.Background,
+    BorderSizePixel = 0,
+    ClipsDescendants = true,
+}, Gui)
+
+Round(Main, 14)
+
+Create("UIStroke", {
+    Color = Theme.GreenDark,
+    Thickness = 1.3,
+    Transparency = 0.15,
+}, Main)
+
+-- Sidebar
+local Sidebar = Create("Frame", {
+    Name = "Sidebar",
+    Size = UDim2.new(0, 180, 1, 0),
+    BackgroundColor3 = Theme.Sidebar,
+    BorderSizePixel = 0,
+}, Main)
+
+Create("Frame", {
+    Position = UDim2.new(1, -1, 0, 0),
+    Size = UDim2.new(0, 1, 1, 0),
+    BackgroundColor3 = Color3.fromRGB(35, 48, 39),
+    BorderSizePixel = 0,
+}, Sidebar)
+
+-- Brand
+local Logo = Create("Frame", {
+    Position = UDim2.fromOffset(18, 20),
+    Size = UDim2.fromOffset(38, 38),
+    BackgroundColor3 = Theme.GreenDark,
+    BorderSizePixel = 0,
+}, Sidebar)
+
+Round(Logo, 11)
+
+Create("TextLabel", {
+    Size = UDim2.fromScale(1, 1),
+    BackgroundTransparency = 1,
+    Text = "G",
+    TextColor3 = Theme.Green,
+    TextSize = 25,
+    Font = Enum.Font.GothamBold,
+}, Logo)
+
+Create("TextLabel", {
+    Position = UDim2.fromOffset(65, 20),
+    Size = UDim2.fromOffset(105, 23),
+    BackgroundTransparency = 1,
+    Text = "GREENHUB",
+    TextColor3 = Theme.Text,
+    TextSize = 15,
+    Font = Enum.Font.GothamBold,
+    TextXAlignment = Enum.TextXAlignment.Left,
+}, Sidebar)
+
+Create("TextLabel", {
+    Position = UDim2.fromOffset(65, 43),
+    Size = UDim2.fromOffset(105, 18
